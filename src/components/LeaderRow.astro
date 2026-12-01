@@ -7,8 +7,8 @@ interface Props {
 const { href, year = ''} = Astro.props;
 ---
 
-<div class="leader-row">
-  <a href={href}><slot /></a>
+<a class="leader-row" href={href}>
+  <span class="title"><slot /></span>
   <span class="leader" aria-hidden="true"></span>
   {year !== '' && <span class="year">{year}</span>}
-</div>
+</a>
