@@ -41,7 +41,7 @@ const experience = defineCollection({
     role: z.string(),
     org: z.string(),
     year: z.number(),
-    when: z.enum(['now', 'before']),
+    when: z.enum(['now', 'previously']),
     detail: z.string(),
     /** position within its group */
     order: z.number(),
