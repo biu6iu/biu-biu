@@ -1,4 +1,4 @@
-// Shared plumbing for the animations: reduced motion, and frame loops that only run while on screen.
+// currently not used. Removed on 01/12/2026
 
 export const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

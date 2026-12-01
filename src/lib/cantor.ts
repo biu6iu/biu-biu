@@ -1,8 +1,4 @@
-// Cantor's diagonal argument.
-//
-// Given any list of infinite binary sequences, build a new one by flipping the nth digit of the nth
-// sequence. It differs from every sequence in the list at that sequence's diagonal digit, so it isn't in
-// the list: no list can hold every binary sequence, and there are uncountably many of them.
+// currently not used. Removed on 01/12/2026
 
 /** `count` random binary sequences of `length` digits each */
 export function randomSequences(count: number, length: number): number[][] {

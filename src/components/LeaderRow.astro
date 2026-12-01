@@ -1,0 +1,14 @@
+---
+interface Props {
+  href: string;
+  year?: number | string;
+}
+
+const { href, year = ''} = Astro.props;
+---
+
+<div class="leader-row">
+  <a href={href}><slot /></a>
+  <span class="leader" aria-hidden="true"></span>
+  {year !== '' && <span class="year">{year}</span>}
+</div>

@@ -1,8 +1,4 @@
-// The pigeonhole principle, played out as pigeons hopping between holes.
-//
-// There's one more pigeon than holes, so whenever every pigeon has landed some hole holds two. The next to
-// fly is the pigeon that was already in that hole, bumped out by the new arrival; it flies to any other
-// hole and takes the free seat there, which makes that hole the crowded one.
+// currently not used. Removed on 01/12/2026
 
 /** Each hole has two seats, 0 on the left and 1 on the right */
 export interface Pigeon {
