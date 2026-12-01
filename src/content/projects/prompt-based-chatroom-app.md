@@ -8,6 +8,8 @@ links:
   - { label: github, href: https://github.com/biu6iu/OnlyChats_v2 }
 ---
 
-1. Built with Next.js, with Firebase as the database.
-2. Features user authentication, real-time chat and topic management.
-3. Won first place in the "Re-inventing the Wheel" track at CISSA Codebrew 2025.
+1. I joined CISSA Codebrew 2025 with the goal of building a full-stack application for the first time. Little did I know how much work actually goes into it. Given only two days to build something, we worked tirelessly trying to learn everything, from routing to database designs. The end result is this poorly named project served on Vercel (its meant to mimic a phone app lol), which surprising won the track we participated in!  
+2. To summarise what this project is about, we basically built a social media app with prompt-based chatrooms, where users can create or join any chatroom with a given prompt. Prompts could be "What buildings should I max first at townhall 15?", and anyone could join the discussion. This aims to "re-invent" forum sites to be faster-paced and low-pressured.
+3. This project was the first for a lot of things to us. This was the first time we used the nextJS framework, the first time we used Supabase, and the first time we've built something user-facing. For two days, we've only scratched the surface of many of these tools, and it showed me truly how wide the domain of computer science covers.
+
+

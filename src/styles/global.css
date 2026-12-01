@@ -114,10 +114,15 @@ a.inline:hover {
   color: var(--ink);
 }
 
-.leader-row > a:hover {
+a.leader-row:hover .title {
   text-decoration: underline;
   text-decoration-color: var(--leader);
   text-underline-offset: 3px;
+}
+
+/* Darken the dots on hover */
+a.leader-row:hover .leader {
+  border-bottom-color: var(--muted);
 }
 
 .leader {
