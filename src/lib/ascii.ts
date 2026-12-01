@@ -1,4 +1,4 @@
-// Helpers for the ASCII drawings rendered into a <pre> (AsciiFigure.astro).
+// currently not used. Removed on 01/12/2026
 
 /** Width of one character of the <pre>'s monospace font, to work out how much fits across */
 export function charWidth(pre: HTMLElement): number {

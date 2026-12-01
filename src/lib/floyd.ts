@@ -1,8 +1,4 @@
-// Floyd's cycle detection, recorded step by step so it can be animated.
-//
-// A linked list runs into a loop. The tortoise moves one node at a time and the hare two; once both are in
-// the loop the hare gains a node every step, so they meet. The tortoise then goes back to the head and both
-// move one node at a time: they meet again exactly where the loop starts.
+// currently not used. Removed on 01/12/2026
 
 /** Nodes 0 to tail - 1 lead into the loop; node `tail` is where it starts and the last node links back to it */
 export interface LoopedList {

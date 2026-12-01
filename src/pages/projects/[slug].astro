@@ -1,41 +1,73 @@
 ---
+import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
-import Page from '../../components/Page.astro';
-import BackLink from '../../components/BackLink.astro';
-import SectionLink from '../../components/SectionLink.astro';
-import { PROJECTS } from '../../data/projects.ts';
 
-export function getStaticPaths() {
-  return PROJECTS.map((project) => ({
-    params: { slug: project.slug },
-    props: { project },
-  }));
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
 }
 
 const { project } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
 const base = import.meta.env.BASE_URL;
 ---
 
-<Layout title={project.title} description={project.summary}>
-  <Page>
-    <p class="mb-6">
-      <BackLink href={`${base}projects`}>Projects</BackLink>
+<Layout title={data.title} description={data.summary}>
+  <a class="back" href={`${base}projects`}>projects</a>
+  <h1>{data.title}</h1>
+  <p class="prose summary">{data.summary}</p>
+  <div class="points">
+    <Content />
+  </div>
+  {data.links.length > 0 && (
+    <p class="meta links">
+      {data.links.map((link) => <a class="inline" href={link.href} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>)}
     </p>
-
-    <h2 class="text-[18px] max-md:text-[16px] font-normal uppercase">{project.title}</h2>
-    <p class="text-ink-muted mt-2 mb-6">{project.summary}</p>
-
-    <div class="border-t border-ink pt-6">
-      {project.bullets.map((bullet) => <p> • {bullet}</p>)}
-
-      <div class="mt-6 flex flex-col gap-4">
-        {project.links.map((link) => (
-          <div>
-            <p class="text-ink-soft text-[15px]">{link.label.replace(/:$/, '')}</p>
-            <p class="mt-1"><SectionLink href={link.href} text={link.text} /></p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </Page>
+  )}
 </Layout>
+
+<style>
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 32px;
+  }
+
+  .summary {
+    margin-bottom: 32px;
+  }
+
+  /* The 01, 02, ... column beside the text */
+  .points :global(ol) {
+    list-style: none;
+    padding: 0;
+    counter-reset: point;
+    display: grid;
+    row-gap: 20px;
+  }
+
+  .points :global(li) {
+    counter-increment: point;
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--text);
+  }
+
+  .points :global(li)::before {
+    content: counter(point, decimal-leading-zero);
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    padding-top: 6px;
+  }
+
+  .points :global(a) {
+    text-decoration: underline;
+    text-decoration-color: var(--leader);
+    text-underline-offset: 3px;
+  }
+</style>

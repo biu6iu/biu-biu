@@ -1,32 +1,39 @@
 ---
+import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
-import ProjectListItem from '../components/ProjectListItem.astro';
-import Page from '../components/Page.astro';
-import Section from '../components/Section.astro';
-import TortoiseHare from '../components/TortoiseHare.astro';
-import { projectsByYear } from '../data/projects.ts';
+import LeaderRow from '../components/LeaderRow.astro';
+import { byYearThenOrder } from '../lib/projects.ts';
+
+const base = import.meta.env.BASE_URL;
+const projects = (await getCollection('projects')).sort(byYearThenOrder);
+const featured = projects.filter((p) => p.data.featured);
+const other = projects.filter((p) => !p.data.featured);
 ---
 
-<Layout title="Projects">
-  <Page>
-    <Section title="Projects" class="group/list">
-      {projectsByYear().map(([year, projects], i) => (
-        <div
-          class:list={[
-            'grid grid-cols-[150px_1fr] max-md:grid-cols-[1fr] gap-4 items-start pt-6',
-            { 'border-t border-ink mt-6': i > 0 },
-          ]}
-        >
-          <p data-reveal class="text-ink-soft text-[1rem] col-start-1">{year}</p>
-          <ul class="col-start-2 max-md:col-start-1 list-none m-0 p-0">
-            {projects.map((project) => <ProjectListItem project={project} />)}
-          </ul>
-        </div>
-      ))}
-    </Section>
+<Layout title="Projects" description="Projects by Steven Lu.">
+  <h1>Projects</h1>
+  <p class="prose intro">I've built all sorts of things throughout the years, but now it tends to be ML focused.</p>
 
-    <div data-reveal class="mb-12">
-      <TortoiseHare />
-    </div>
-  </Page>
+  {featured.map(({ id, data }) => (
+    <LeaderRow href={`${base}projects/${id}`} year={data.year}>{data.title}</LeaderRow>
+  ))}
+
+  {other.length > 0 && (
+    <>
+      <p class="label">other</p>
+      {other.map(({ id, data }) => (
+        <LeaderRow href={`${base}projects/${id}`} year={data.year}>{data.title}</LeaderRow>
+      ))}
+    </>
+  )}
 </Layout>
+
+<style>
+  .intro {
+    margin-bottom: 40px;
+  }
+
+  .label {
+    margin: 44px 0 8px;
+  }
+</style>

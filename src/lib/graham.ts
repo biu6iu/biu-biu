@@ -1,8 +1,4 @@
-// Graham scan, recorded step by step so it can be animated.
-//
-// Take the lowest point as the pivot, sort the rest by the angle they make with it, then walk round them
-// keeping a stack: each new point must make a left turn with the top two points of the stack, and any
-// point that would make a right turn (or lie on a straight line) is popped. What's left is the convex hull.
+// currently not used. Removed on 01/12/2026
 
 /** A point on the grid, with y increasing upwards */
 export interface Point {

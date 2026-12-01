@@ -1,0 +1,42 @@
+- id: unimelb
+  when: now
+  order: 1
+  year: 2027
+  role: Undergraduate Researcher
+  org: University of Melbourne
+  detail: Incoming undergraduate researcher working with Professor Yao-ban Chan on machine learning applications to the field of phylogenetics.
+- id: partners-in-planning
+  when: now
+  order: 2
+  year: 2026
+  role: Software engineer
+  org: Partners in Planning
+  detail: Building in-house automation tools for a financial planning firm with SvelteKit, Python, and SQL.
+- id: dscubed
+  when: now
+  order: 3
+  year: 2026
+  role: President
+  org: DSCubed
+  detail: Leading a committee of 60+ people across six subcommittees (education, industry, events, marketing, HR and products), running datathons, workshops, networking and social events that reach 500+ students.
+- id: cuhk-shenzhen
+  when: before
+  order: 4
+  year: 2026
+  role: Research intern
+  org: CUHK-Shenzhen
+  detail: Built machine learning models (graph neural networks, gradient boosted, regression based) to predict the structures of metal-organic frameworks for carbon re-capture.
+- id: circula
+  when: before
+  order: 5
+  year: 2025
+  role: Backend developer
+  org: Circula
+  detail: Built, maintained and tested the APIs behind Circula, a start-up that gathers university events in one place.
+- id: hackmelbourne
+  when: before
+  order: 6
+  year: 2025
+  role: Web developer
+  org: HackMelbourne
+  detail: Worked on the HackMelbourne website, a student-run hackathon club.

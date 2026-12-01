@@ -1,132 +1,143 @@
 @import "tailwindcss";
 
-
-/* Light mode */
 :root {
-  --bg-primary: #f8f8f8;
-  --text-primary: #000000;
-  --text-secondary: #666666;
-  --text-muted: #707070;
-  --text-body: #444444;
-  --accent: #000000;
-  --accent-hover: #666666;
-  --border: #e0e0e0;
+  --bg: #fbfbfa;
+  --ink: #1a1a1a;     /* headings, titles, active menu item */
+  --text: #2e2e2e;    /* body paragraphs */
+  --muted: #6b6b6b;   /* dates, labels, descriptions, inactive menu items (≈5:1 on --bg) */
+  --rule: #e3e3e0;    /* the vertical line */
+  --leader: #c4c4c1;  /* dotted leaders, link underlines */
+  --serif: 'EB Garamond', Garamond, serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  color-scheme: light;
 }
 
-/* Dark mode */
-.dark-mode {
-  --bg-primary: #121212;
-  --text-primary: #e0e0e0;
-  --text-secondary: #a0a0a0;
-  --text-muted: #808080;
-  --text-body: #bbbbbb;
-  --accent: #e0e0e0;
-  --accent-hover: #a0a0a0;
-  --border: #2a2a2a;
-}
-
-
-@custom-variant dark (&:where(.dark-mode, .dark-mode *));
-@custom-variant nav-collapsed (&:where(.nav-collapsed, .nav-collapsed *));
-@custom-variant nav-collapsing (&:where(.nav-collapsing, .nav-collapsing *));
-
+/* Tailwind names for the tokens, used by the (currently unused) ASCII animation components */
 @theme inline {
-  --color-page: var(--bg-primary);
-  --color-ink: var(--text-primary);
-  --color-ink-soft: var(--text-secondary);
-  --color-ink-muted: var(--text-muted);
-  --color-ink-body: var(--text-body);
-  --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
-  --color-line: var(--border);
-
-  --font-serif: "EB Garamond", "Garamond", serif;
-
-  --breakpoint-xs: 30rem;
-}
-
-/* Easing curves, as ease-out-quint / ease-in-out-quart utilities and var() for the keyframes below */
-@theme {
-  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out-quart: cubic-bezier(0.77, 0, 0.175, 1);
+  --color-page: var(--bg);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--muted);
+  --color-ink-muted: var(--muted);
+  --color-ink-body: var(--text);
+  --color-line: var(--rule);
+  --font-serif: var(--serif);
+  --font-mono: var(--mono);
 }
 
 @layer base {
   html {
-    line-height: normal;
-    /* Thinner strokes on macOS, so EB Garamond reads lighter (other platforms ignore these) */
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--serif);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Cross-fade for the theme toggle only. Nav.astro adds .theme-transition for the
-     duration of the fade, so everyday hovers keep their own timing. */
-  .theme-transition,
-  .theme-transition * {
-    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease !important;
+  h1 {
+    font-size: 21px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 28px;
   }
 
-  /* Opening the collapsed nav. Only runs while .nav-revealing is set, never on page load */
-  .nav-revealing .nav-content {
-    animation: nav-reveal 200ms var(--ease-out-quint);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .nav-revealing .nav-content {
-      animation-name: nav-fade;
-    }
-  }
-
-  /* Closing the nav: contents fade out while the sidebar narrows (Nav.astro), a touch slower than opening */
-  .nav-collapsing .nav-content {
-    white-space: nowrap; /* don't rewrap the links as the sidebar narrows */
-    animation: nav-conceal 200ms var(--ease-out-quint) forwards;
-  }
-
-  p {
-    font-family: var(--font-serif);
-    font-size: 17px;
-    line-height: 1.25;
-    margin-block: 1em;
-    color: var(--text-body); /* a softer ink than headings; grey text-ink-* classes still win */
-  }
-
-  p a {
+  a {
+    color: var(--ink);
     text-decoration: none;
-    color: var(--text-muted);
-    transition: color 0.2s ease;
   }
 
-  p a:hover {
-    color: var(--text-primary);
+  a:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
   }
 }
 
-@keyframes nav-reveal {
-  from { opacity: 0; transform: translateX(-8px); }
+/* ---- Shared text styles ---- */
+
+.prose {
+  font-size: 18.5px;
+  line-height: 1.62;
+  color: var(--text);
 }
 
-@keyframes nav-fade {
-  from { opacity: 0; }
+/* Inline links in running text */
+.prose a,
+a.inline {
+  text-decoration: underline;
+  text-decoration-color: var(--leader);
+  text-underline-offset: 3px;
 }
 
-@keyframes nav-conceal {
-  to { opacity: 0; transform: translateX(-8px); }
+.prose a:hover,
+a.inline:hover {
+  text-decoration-color: currentColor;
 }
 
-/* Scroll reveal (Layout.astro). Unlayered so it beats components' own transition utilities
-   while it runs; .reveal-in is removed afterwards, handing those transitions back. */
-.reveal-pending {
-  opacity: 0;
-  transform: translateY(12px);
+/* Mono for anything "machine": labels, dates, meta lines */
+.label {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
 }
 
-.reveal-in {
-  transition: opacity 500ms var(--ease-out-quint), transform 500ms var(--ease-out-quint);
+.meta {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--muted);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .reveal-pending {
-    transform: none;
+.meta a {
+  color: var(--muted);
+}
+
+.back {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.back:hover {
+  color: var(--ink);
+}
+
+/* ---- Title, dotted leader, year (LeaderRow and ExperienceItem) ---- */
+
+.leader-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 4px 0;
+  font-size: 18px;
+  color: var(--ink);
+}
+
+.leader-row > a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--leader);
+  text-underline-offset: 3px;
+}
+
+.leader {
+  flex: 1;
+  min-width: 24px;
+  border-bottom: 1px dotted var(--leader);
+  transform: translateY(-5px);
+}
+
+.year {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* fade between pages  */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
   }
 }
