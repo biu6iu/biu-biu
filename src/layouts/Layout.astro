@@ -78,7 +78,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   }
 
   /* The divider: fixed to the window, the same gap from its top and bottom, however long the page is */
-  .page::before {
+  .page::previously {
     content: '';
     position: fixed;
     top: var(--gap);
@@ -117,7 +117,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       padding: 40px 16px 48px;
     }
 
-    .page::before {
+    .page::previously {
       display: none;
     }
 

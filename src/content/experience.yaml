@@ -20,21 +20,21 @@
   org: DSCubed
   detail: Leading a committee of 60+ people across six subcommittees (education, industry, events, marketing, HR and products), running datathons, workshops, networking and social events that reach 500+ students.
 - id: cuhk-shenzhen
-  when: before
+  when: previously
   order: 4
   year: 2026
   role: Research intern
   org: CUHK-Shenzhen
   detail: Built machine learning models (graph neural networks, gradient boosted, regression based) to predict the structures of metal-organic frameworks for carbon re-capture.
 - id: circula
-  when: before
+  when: previously
   order: 5
   year: 2025
   role: Backend developer
   org: Circula
   detail: Built, maintained and tested the APIs behind Circula, a start-up that gathers university events in one place.
 - id: hackmelbourne
-  when: before
+  when: previously
   order: 6
   year: 2025
   role: Web developer
