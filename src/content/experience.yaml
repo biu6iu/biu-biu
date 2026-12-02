@@ -2,7 +2,7 @@
   when: now
   order: 1
   year: 2027
-  role: Undergraduate Researcher
+  role: Undergraduate researcher
   org: University of Melbourne
   detail: Incoming undergraduate researcher working with Professor Yao-ban Chan on machine learning applications to the field of phylogenetics.
 - id: partners-in-planning
@@ -25,7 +25,7 @@
   year: 2026
   role: Research intern
   org: CUHK-Shenzhen
-  detail: Built machine learning models (graph neural networks, gradient boosted, regression based) to predict the structures of metal-organic frameworks for carbon re-capture.
+  detail: Built machine learning models (graph neural nets, gradient boosts, regressions) to predict the structures of metal-organic frameworks for carbon re-capture.
 - id: circula
   when: previously
   order: 5
@@ -37,6 +37,6 @@
   when: previously
   order: 6
   year: 2025
-  role: Web developer
+  role: Frontend developer
   org: HackMelbourne
   detail: Worked on the HackMelbourne website, a student-run hackathon club.
