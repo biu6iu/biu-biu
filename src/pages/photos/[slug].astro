@@ -10,7 +10,6 @@ export async function getStaticPaths() {
 
 const { collection } = Astro.props;
 const { data } = collection;
-const base = import.meta.env.BASE_URL;
 const count = data.photos.length;
 const meta = `${count} ${count === 1 ? 'photo' : 'photos'}${data.year ? `, ${data.year}` : ''}`;
 ---
@@ -20,7 +19,7 @@ const meta = `${count} ${count === 1 ? 'photo' : 'photos'}${data.year ? `, ${dat
   description={`${data.place}: a photo collection by Steven Lu.`}
   image={photoUrl(data.cover)}
 >
-  <a class="back" href={`${base}photos`}>photos</a>
+  <a class="back" href="/biu-biu/photos">photos</a>
   <h1>{data.place}</h1>
   <p class="meta">{meta}</p>
 

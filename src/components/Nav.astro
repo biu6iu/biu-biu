@@ -1,22 +1,19 @@
 ---
-const base = import.meta.env.BASE_URL;
 const current = Astro.url.pathname.replace(/\/$/, '');
 
 const ITEMS = [
-  { label: 'about', path: '' },
-  { label: 'projects', path: 'projects' },
-  { label: 'photos', path: 'photos' },
+  { label: 'about', href: '/biu-biu/' },
+  { label: 'projects', href: '/biu-biu/projects' },
+  { label: 'photos', href: '/biu-biu/photos' },
 ];
 
-const isActive = (path: string) => {
-  const target = `${base}${path}`.replace(/\/$/, '');
-  return path ? current === target || current.startsWith(`${target}/`) : current === target;
-};
+// about only on its own page; projects and photos on their sub-pages too
+const isActive = (href: string) => (href === '/biu-biu/' ? current === '/biu-biu' : current.startsWith(href));
 ---
 
 <nav aria-label="Main">
-  {ITEMS.map(({ label, path }) => (
-    <a href={`${base}${path}`} aria-current={isActive(path) ? 'page' : undefined}>{label}</a>
+  {ITEMS.map(({ label, href }) => (
+    <a href={href} aria-current={isActive(href) ? 'page' : undefined}>{label}</a>
   ))}
 </nav>
 
