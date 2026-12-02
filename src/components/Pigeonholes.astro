@@ -1,14 +1,11 @@
 ---
-// currently not used. Removed on 01/12/2026
-
 import AsciiFigure from './AsciiFigure.astro';
 ---
 
-<AsciiFigure name="pigeonholes" caption="pigeonhole principle" class="text-[15px] max-sm:text-[12px] leading-[1.15]" />
+<AsciiFigure name="pigeonholes" class="text-[15px] max-sm:text-[12px] leading-[1.15]" />
 
 <script>
   import { land, nextFlight, roost, type Flight, type Pigeon } from '../lib/pigeonholes.ts';
-  import { charWidth, gridToHtml } from '../lib/ascii.ts';
   import { prefersReducedMotion, whileVisible } from '../lib/motion.ts';
 
   const HOLE_WIDTH = 7; // "|     |": five spaces inside, room for two pigeons
@@ -34,7 +31,9 @@ import AsciiFigure from './AsciiFigure.astro';
   document.querySelectorAll<HTMLElement>('[data-pigeonholes]').forEach((root) => {
     const grid = root.querySelector<HTMLElement>('[data-ascii-grid]')!;
     // As many holes as fit the width available
-    const fit = Math.floor((root.clientWidth / charWidth(grid) + GAP) / (HOLE_WIDTH + GAP));
+    grid.textContent = '0'.repeat(10);
+    const charWidth = grid.getBoundingClientRect().width / 10;
+    const fit = Math.floor((root.clientWidth / charWidth + GAP) / (HOLE_WIDTH + GAP));
     const holes = Math.max(MIN_HOLES, Math.min(MAX_HOLES, fit));
     const cols = holes * (HOLE_WIDTH + GAP) - GAP;
 
@@ -54,24 +53,22 @@ import AsciiFigure from './AsciiFigure.astro';
       flight = { ...next, start: now, duration: FLIGHT_BASE_MS + distance * FLIGHT_PER_COL_MS };
     };
 
-    // Where the flying pigeon is: straight up out of the hole, across the sky, and down into the next
+    // Where the flying pigeon is
     const flyingAt = (f: Airborne, now: number) => {
       const t = Math.min(1, (now - f.start) / f.duration);
       const across = Math.min(1, Math.max(0, (t - 0.2) / 0.6));
       const eased = across * across * (3 - 2 * across);
       const x = Math.round(seatX(f.pigeon) + (seatX(f.to) - seatX(f.pigeon)) * eased);
       const y = Math.round(SEAT_ROW - SEAT_ROW * Math.sin(Math.PI * t));
-      // Wings only flap in the open sky; inside a hole it's tucked in like the others
+      // Wings only flap in the open sky and tucked when inside a hole
       const glyph = y > WALL_ROW - 1 ? 'o' : Math.floor((now - f.start) / FLAP_MS) % 2 ? '^' : 'v';
       return { x, y, glyph, done: t === 1 };
     };
 
     const draw = (now: number) => {
       const chars = Array.from({ length: ROWS }, () => Array<string>(cols).fill(' '));
-      const isPigeon = Array.from({ length: ROWS }, () => Array<boolean>(cols).fill(false));
-      const put = (x: number, y: number, c: string, pigeon = false) => {
+      const put = (x: number, y: number, c: string) => {
         chars[y][x] = c;
-        isPigeon[y][x] = pigeon;
       };
 
       for (let h = 0; h < holes; h++) {
@@ -87,12 +84,12 @@ import AsciiFigure from './AsciiFigure.astro';
       }
 
       birds.pigeons.forEach((p) => {
-        if (p !== flight?.pigeon) put(seatX(p), SEAT_ROW, 'o', true);
+        if (p !== flight?.pigeon) put(seatX(p), SEAT_ROW, 'o');
       });
 
       if (flight) {
         const { x, y, glyph, done } = flyingAt(flight, now);
-        put(x, y, glyph, true);
+        put(x, y, glyph);
         if (done) {
           land(birds, flight);
           flight = null;
@@ -100,8 +97,9 @@ import AsciiFigure from './AsciiFigure.astro';
         }
       }
 
-      // Pigeons in the page's ink colour, the holes in the muted colour the <pre> already has
-      const html = gridToHtml(chars, isPigeon);
+      const html = chars
+        .map((row) => row.map((c) => ('o^v'.includes(c) ? `<span class="text-ink">${c}</span>` : c)).join(''))
+        .join('\n');
       if (html !== lastHtml) {
         grid.innerHTML = html;
         lastHtml = html;

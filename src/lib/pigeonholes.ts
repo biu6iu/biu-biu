@@ -1,5 +1,3 @@
-// currently not used. Removed on 01/12/2026
-
 /** Each hole has two seats, 0 on the left and 1 on the right */
 export interface Pigeon {
   hole: number;
@@ -9,13 +7,11 @@ export interface Pigeon {
 export interface Roost {
   holes: number;
   pigeons: Pigeon[];
-  /** The pigeon that landed last, sharing a hole with one other */
   newest: Pigeon;
 }
 
 export interface Flight {
   pigeon: Pigeon;
-  /** Where it lands */
   to: Pigeon;
 }
 
@@ -33,7 +29,7 @@ export function roost(holes: number): Roost {
 export function nextFlight({ holes, pigeons, newest }: Roost): Flight {
   const pigeon = pigeons.find((p) => p.hole === newest.hole && p !== newest)!;
   let hole = Math.floor(Math.random() * (holes - 1));
-  if (hole >= pigeon.hole) hole++; // any hole but its own
+  if (hole >= pigeon.hole) hole++;
   const resident = pigeons.find((p) => p.hole === hole)!;
   return { pigeon, to: { hole, slot: otherSlot(resident.slot) } };
 }

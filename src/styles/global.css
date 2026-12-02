@@ -13,7 +13,7 @@
   color-scheme: light;
 }
 
-/* Tailwind names for the tokens, used by the (currently unused) ASCII animation components */
+/* Tailwind names for the tokens, used by the pigeonhole animation */
 @theme inline {
   --color-page: var(--bg);
   --color-ink: var(--ink);
