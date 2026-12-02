@@ -57,6 +57,31 @@ const base = import.meta.env.BASE_URL;
     color: var(--text);
   }
 
+  /* A point with more than one block (text, then an image) keeps them all in the text column */
+  .points :global(li > *) {
+    grid-column: 2;
+  }
+
+  .points :global(li > * + *) {
+    margin-top: 16px;
+  }
+
+  /* Wide images fill the column; tall ones are capped at 640px high and centred,
+     with small ones scaled up to match, so every image comes out a consistent size */
+  .points :global(figure img) {
+    width: 100%;
+    max-height: 640px;
+    object-fit: contain;
+  }
+
+  .points :global(figcaption) {
+    margin-top: 8px;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
   .points :global(li)::before {
     content: counter(point, decimal-leading-zero);
     font-family: var(--mono);
