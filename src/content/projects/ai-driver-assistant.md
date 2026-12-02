@@ -5,6 +5,7 @@ order: 3
 summary: An AI driver assistant that gives real-time feedback and suggestions.
 links:
   - { label: github, href: https://github.com/combosm/eepy }
+  - { label: demo video, href: https://www.youtube.com/watch?v=QVqctg3lDzg }
 ---
 
 1. My mates and I signed up for UniHack to actually build something from scratch, so with the combination of the rise of AI and a driving incident (which I won't elaborate on lol), we came up with this AI driver assistant idea.

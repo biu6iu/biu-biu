@@ -6,6 +6,7 @@ summary: A chatroom app built around prompt-based discussions.
 links:
   - { label: site, href: https://onlychats2025.vercel.app/ }
   - { label: github, href: https://github.com/biu6iu/OnlyChats_v2 }
+  - { label: demo video, href: https://www.youtube.com/watch?v=1q36kae7udQ }
 ---
 
 1. I joined CISSA Codebrew 2025 with the goal of building a full-stack application for the first time. Little did I know how much work actually goes into it. Given only two days to build something, we worked tirelessly trying to learn everything, from routing to database designs. The end result is this poorly named project served on Vercel (its meant to mimic a phone app lol), which surprising won the track we participated in!  

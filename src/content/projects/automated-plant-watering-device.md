@@ -5,6 +5,7 @@ order: 5
 summary: A device that waters a plant automatically, based on its surroundings.
 links:
   - { label: github, href: https://github.com/sungchung-ds/plant-alive }
+  - { label: demo video, href: https://www.youtube.com/watch?v=eOL24C1BF98 }
 ---
 
 1. Up to this point, I've spent 2 and a half years studying computer science, but I've never written anything that've interacted with hardwire. So this motivated me to join CISSA's Hardwired hackathon.
