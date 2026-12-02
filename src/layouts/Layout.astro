@@ -63,11 +63,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 </html>
 
 <style>
-  /* measured at 1728px wide: menu column 332px, then the line, then ~620px of text */
   .page {
-    --menu-width: clamp(180px, 24vw, 332px);
+    /* the same space above the content as left of the menu column */
+    --gap: 96px;
 
-    --gap: 112px;
+    /* hardcoded width */
+    --menu-width: calc(var(--gap) + 115px + 44px);
 
     position: relative;
     display: flex;
@@ -77,25 +78,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     padding: var(--gap) 24px 140px 0;
   }
 
-  /* The divider: fixed to the window, the same gap from its top and bottom, however long the page is */
-  .page::before {
-    content: '';
-    position: fixed;
-    top: var(--gap);
-    bottom: var(--gap);
-    left: var(--menu-width);
-    border-left: 1px solid var(--rule);
-    pointer-events: none;
-  }
-
   main {
     flex: 0 1 676px;
     min-width: 0;
     box-sizing: border-box;
-    padding: 6px 0 8px 56px;
+    padding: 0 0 8px 56px;
   }
 
-  /* pinned to the window like the divider, so it shows on pages taller than the screen */
   footer {
     position: fixed;
     left: 0;
@@ -115,10 +104,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       flex-direction: column;
       align-items: stretch;
       padding: 40px 16px 48px;
-    }
-
-    .page::before {
-      display: none;
     }
 
     main {
