@@ -1,7 +1,7 @@
 ---
 title: Crypto Trading Research Framework
 year: 2026
-order: 1
+order: 2
 featured: true
 summary: A research framework for building and stress-testing systematic trading strategies in cryptocurrency markets.
 links:
