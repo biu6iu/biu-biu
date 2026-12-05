@@ -44,25 +44,62 @@ const { Content } = await render(project);
     padding: 0;
     counter-reset: point;
     display: grid;
+    /* without this, a wide child (long code lines) stretches the whole column */
+    grid-template-columns: minmax(0, 1fr);
     row-gap: 20px;
   }
 
-  .points :global(li) {
+  .points :global(ol > li) {
     counter-increment: point;
-    display: grid;
-    grid-template-columns: 40px minmax(0, 1fr);
+    position: relative;
+    padding-left: 40px;
     font-size: 18px;
     line-height: 1.6;
     color: var(--text);
   }
 
-  /* A point with more than one block (text, then an image) keeps them all in the text column */
-  .points :global(li > *) {
-    grid-column: 2;
-  }
-
   .points :global(li > * + *) {
     margin-top: 16px;
+  }
+
+  /* Labelled sub-points (H1, H2, ...): bold label sits in a column like the 01, 02 numbers */
+  .points :global(ul li) {
+    position: relative;
+    padding-left: 40px;
+  }
+
+  .points :global(ul li > strong:first-child) {
+    position: absolute;
+    left: 0;
+    padding-top: 6px;
+    line-height: 1;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: normal;
+    color: var(--muted);
+  }
+
+  .points :global(ul li + li) {
+    margin-top: 8px;
+  }
+
+  .points :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .points :global(th) {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: normal;
+    color: var(--muted);
+    text-align: left;
+  }
+
+  .points :global(th),
+  .points :global(td) {
+    padding: 6px 0;
+    border-bottom: 1px dotted var(--leader);
   }
 
   /* Wide images fill the column; tall ones are capped at 640px high and centred,
@@ -73,7 +110,15 @@ const { Content } = await render(project);
     object-fit: contain;
   }
 
-  .points :global(figcaption) {
+  .points :global(pre) {
+    padding: 16px;
+    font-size: 13px;
+    line-height: 1.5;
+    border: 1px solid var(--rule);
+  }
+
+  .points :global(figcaption),
+  .points :global(.caption) {
     margin-top: 8px;
     text-align: center;
     font-family: var(--mono);
@@ -81,7 +126,9 @@ const { Content } = await render(project);
     color: var(--muted);
   }
 
-  .points :global(li)::before {
+  .points :global(ol > li)::before {
+    position: absolute;
+    left: 0;
     content: counter(point, decimal-leading-zero);
     font-family: var(--mono);
     font-size: 12px;
