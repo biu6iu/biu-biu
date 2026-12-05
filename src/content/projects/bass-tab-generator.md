@@ -1,7 +1,7 @@
 ---
 title: Bass Tab Generator
 year: 2026
-order: 3
+order: 4
 featured: true
 summary: Turns an MP3 file into bass tabs automatically.
 links:

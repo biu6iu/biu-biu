@@ -1,7 +1,7 @@
 ---
 title: Naive Bayes Classifier
 year: 2026
-order: 4
+order: 5
 featured: true
 summary: An end-to-end Naive Bayes classification pipeline.
 links:
