@@ -7,7 +7,6 @@ const ITEMS = [
   { label: 'photos', href: '/biu-biu/photos' },
 ];
 
-// about only on its own page; projects and photos on their sub-pages too
 const isActive = (href: string) => (href === '/biu-biu/' ? current === '/biu-biu' : current.startsWith(href));
 ---
 
@@ -23,6 +22,8 @@ const isActive = (href: string) => (href === '/biu-biu/' ? current === '/biu-biu
     width: var(--menu-width);
     box-sizing: border-box;
     margin-top: 349px;
+    position: sticky;
+    top: calc(var(--gap) + 349px);
     padding-right: 44px;
     display: flex;
     flex-direction: column;
@@ -43,6 +44,7 @@ const isActive = (href: string) => (href === '/biu-biu/' ? current === '/biu-biu
 
   @media (max-width: 720px) {
     nav {
+      position: static;
       width: auto;
       margin-top: 0;
       padding: 0;
