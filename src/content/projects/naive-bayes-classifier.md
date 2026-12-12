@@ -9,7 +9,7 @@ links:
 ---
 
 1. Naive Bayes was the first probabilistic machine learning model I ever learnt, and for some reason it really stuck with me. The whole model is built on an assumption that is honestly kind of stupid, that every feature is independent of every other feature once you know the class. That is almost never true in real data, yet the model still works surprisingly well haha. I wanted to know why something so "wrong" could be so useful, so I decided to build it myself.
-2. Naive Bayes is a generative classifier. Given an instance with features x₁, …, xₙ, it picks the class C with the highest posterior probability, using Bayes' theorem:
+2. Naive Bayes is a [generative classifier](https://en.wikipedia.org/wiki/Generative_model). Given an instance with features x₁, …, xₙ, it picks the class C with the highest posterior probability, using Bayes' theorem:
 
    <p style="text-align: center">P(C | x₁, …, xₙ) ∝ P(C) · P(x₁, …, xₙ | C)</p>
 
@@ -24,7 +24,7 @@ links:
    The independence assumption makes the probability estimates badly calibrated (they tend to be overconfident), but classification only needs the *ranking* of the classes to be right, not the exact probabilities. That is a big part of why it still works so well.
 3. I implemented the full pipeline in Python - preprocess, train, predict and evaluate - with the model itself written from scratch using only pandas and numpy. Real datasets usually have a mix of categorical and continuous features, so the classifier is a hybrid that uses a different likelihood for each type.
 
-   For **categorical** features, P(xᵢ = v | C) is estimated from counts. If a value never shows up with a class in training, its probability would be 0 and wipe out the whole product, so I use Laplace smoothing with a pseudocount α = 1, where k is the number of distinct values of the feature:
+   For **categorical** features, P(xᵢ = v | C) is estimated from counts. If a value never shows up with a class in training, its probability would be 0 and wipe out the whole product, so I use [Laplace smoothing](https://en.wikipedia.org/wiki/Additive_smoothing) with a pseudocount α = 1, where k is the number of distinct values of the feature:
 
    <p style="text-align: center">P(xᵢ = v | C) = (count(v, C) + α) / (count(C) + α · k)</p>
 

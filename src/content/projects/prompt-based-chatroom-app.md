@@ -12,7 +12,7 @@ links:
 1. I joined CISSA Codebrew 2025 with the goal of building a full-stack application for the first time. Little did I know how much work actually goes into it. Given only two days to build something, we worked tirelessly trying to learn everything, from routing to database designs. The end result is this poorly named project served on Vercel (its meant to mimic a phone app lol), which surprising won the track we participated in! 
 
    <figure>
-     <img src="/biu-biu/img/chatroom-img-2.png" alt="drawing of a design model before any of us learnt what a design model is" />
+     <img src="/biu-biu/img/chatroom-img-2.jpg" alt="drawing of a design model before any of us learnt what a design model is" />
      <figcaption>drawing of a design model before any of us learnt what a design model is</figcaption>
    </figure>
 

@@ -23,7 +23,8 @@ const isActive = (href: string) => (href === '/biu-biu/' ? current === '/biu-biu
     box-sizing: border-box;
     margin-top: 349px;
     position: sticky;
-    top: calc(var(--gap) + 349px);
+    /* min() on short windows, rise so it never covers the fixed footer */
+    top: min(calc(var(--gap) + 349px), calc(100dvh - 180px));
     padding-right: 44px;
     display: flex;
     flex-direction: column;
