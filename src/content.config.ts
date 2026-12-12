@@ -5,7 +5,7 @@ import { z } from 'astro/zod';
 const link = z.object({ label: z.string(), href: z.url() });
 
 const projects = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/projects' }),
+  loader: glob({ pattern: '*.md', base: './content/projects' }),
   schema: z.object({
     title: z.string(),
     year: z.number(),
@@ -19,7 +19,7 @@ const projects = defineCollection({
 });
 
 const photos = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/photos' }),
+  loader: glob({ pattern: '*.md', base: './content/photos' }),
   schema: z.object({
     /** Name in the list on /photos */
     title: z.string(),
@@ -36,7 +36,7 @@ const photos = defineCollection({
 });
 
 const experience = defineCollection({
-  loader: file('./src/content/experience.yaml'),
+  loader: file('./content/experience.yaml'),
   schema: z.object({
     role: z.string(),
     org: z.string(),
