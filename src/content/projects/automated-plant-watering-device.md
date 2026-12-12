@@ -1,7 +1,7 @@
 ---
 title: Automated Plant Watering Device
 year: 2026
-order: 5
+order: 4
 summary: A device that waters a plant automatically, based on its surroundings.
 links:
   - { label: github, href: https://github.com/sungchung-ds/plant-alive }

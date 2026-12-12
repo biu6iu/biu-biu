@@ -1,7 +1,7 @@
 ---
 title: Prompt-based Chatroom App
 year: 2025
-order: 2
+order: 1
 summary: A chatroom app built around prompt-based discussions.
 links:
   - { label: site, href: https://onlychats2025.vercel.app/ }

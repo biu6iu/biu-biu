@@ -1,7 +1,7 @@
 ---
 title: NBA Win Predictor
 year: 2025
-order: 3
+order: 2
 featured: true
 summary: An XGBoost classifier for predicting the outcomes of NBA regular season games.
 links:

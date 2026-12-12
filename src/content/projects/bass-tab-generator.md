@@ -1,8 +1,7 @@
 ---
 title: Bass Tab Generator
 year: 2026
-order: 4
-featured: true
+order: 2
 summary: Turns an MP3 file into bass tabs automatically.
 links:
   - { label: github, href: https://github.com/biu6iu/bass-tab-generator }
