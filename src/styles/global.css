@@ -15,13 +15,8 @@
 
 /* Tailwind names for the tokens, used by the pigeonhole animation */
 @theme inline {
-  --color-page: var(--bg);
   --color-ink: var(--ink);
-  --color-ink-soft: var(--muted);
   --color-ink-muted: var(--muted);
-  --color-ink-body: var(--text);
-  --color-line: var(--rule);
-  --font-serif: var(--serif);
   --font-mono: var(--mono);
 }
 
