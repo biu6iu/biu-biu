@@ -21,6 +21,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Checkout content
+        uses: actions/checkout@v4
+        with:
+          repository: biu6iu/biu-biu-content
+          ssh-key: ${{ secrets.CONTENT_DEPLOY_KEY }}
+          path: content
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
