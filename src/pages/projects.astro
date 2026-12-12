@@ -2,9 +2,9 @@
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import LeaderRow from '../components/LeaderRow.astro';
-import { byYearThenOrder } from '../lib/projects.ts';
+import { byYearThenTitle } from '../lib/projects.ts';
 
-const projects = (await getCollection('projects')).sort(byYearThenOrder);
+const projects = (await getCollection('projects')).sort(byYearThenTitle);
 const featured = projects.filter((p) => p.data.featured);
 const other = projects.filter((p) => !p.data.featured);
 ---

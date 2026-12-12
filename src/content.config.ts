@@ -13,8 +13,6 @@ const projects = defineCollection({
     summary: z.string(),
     featured: z.boolean().default(false),
     links: z.array(link).default([]),
-    /** position within its year, lowest first */
-    order: z.number().default(0),
   }),
 });
 
