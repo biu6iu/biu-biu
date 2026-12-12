@@ -5,7 +5,10 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "sync:img": "rm -rf public/img && cp -r content/img public/img",
+    "predev": "npm run sync:img",
+    "prebuild": "npm run sync:img"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",

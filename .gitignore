@@ -11,3 +11,7 @@
 src/assets/photos/
 
 .env
+
+# Content lives in biu6iu/biu-biu-content, cloned into ./content
+/content/
+/public/img/
