@@ -11,7 +11,7 @@ export async function getStaticPaths() {
 const { collection } = Astro.props;
 const { data } = collection;
 const count = data.photos.length;
-const meta = `${count} ${count === 1 ? 'photo' : 'photos'}${data.year ? `, ${data.year}` : ''}`;
+const meta = `${count} ${count === 1 ? 'photo' : 'photos'}, ${data.year}`;
 ---
 
 <Layout

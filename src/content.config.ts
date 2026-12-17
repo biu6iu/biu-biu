@@ -23,13 +23,11 @@ const photos = defineCollection({
     title: z.string(),
     /** Heading on the collection's own page */
     place: z.string(),
-    year: z.number().optional(),
+    year: z.number(),
     /** Cloudinary id of the cover photo */
     cover: z.string(),
     /** [Cloudinary id, original width, original height] */
     photos: z.array(z.tuple([z.string(), z.number(), z.number()])).min(1),
-    /** Position on /photos, lowest (latest) first */
-    order: z.number(),
   }),
 });
 

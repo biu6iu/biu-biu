@@ -4,7 +4,9 @@ import Layout from '../layouts/Layout.astro';
 import LeaderRow from '../components/LeaderRow.astro';
 import { photoUrl } from '../lib/photos.ts';
 
-const collections = (await getCollection('photos')).sort((a, b) => a.data.order - b.data.order);
+const collections = (await getCollection('photos')).sort(
+  (a, b) => b.data.year - a.data.year || a.data.title.localeCompare(b.data.title),
+);
 ---
 
 <Layout title="Photos" description="Photos by Steven Lu.">
@@ -15,7 +17,7 @@ const collections = (await getCollection('photos')).sort((a, b) => a.data.order 
     {collections.map(({ data }, i) => (
       <img
         src={photoUrl(data.cover)}
-        alt={data.year ? `${data.place}, ${data.year}` : data.place}
+        alt={`${data.place}, ${data.year}`}
         width="1400"
         height="933"
         decoding="async"
