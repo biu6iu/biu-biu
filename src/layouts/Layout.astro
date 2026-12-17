@@ -13,7 +13,9 @@ interface Props {
 
 const SITE_NAME = 'Steven Lu';
 
-const [latest] = (await getCollection('photos')).sort((a, b) => a.data.order - b.data.order);
+const [latest] = (await getCollection('photos')).sort(
+  (a, b) => (b.data.year ?? 0) - (a.data.year ?? 0) || a.data.title.localeCompare(b.data.title),
+);
 
 const {
   title,

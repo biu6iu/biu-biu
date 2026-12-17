@@ -4,7 +4,9 @@ import Layout from '../layouts/Layout.astro';
 import LeaderRow from '../components/LeaderRow.astro';
 import { photoUrl } from '../lib/photos.ts';
 
-const collections = (await getCollection('photos')).sort((a, b) => a.data.order - b.data.order);
+const collections = (await getCollection('photos')).sort(
+  (a, b) => (b.data.year ?? 0) - (a.data.year ?? 0) || a.data.title.localeCompare(b.data.title),
+);
 ---
 
 <Layout title="Photos" description="Photos by Steven Lu.">

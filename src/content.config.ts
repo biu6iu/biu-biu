@@ -28,8 +28,6 @@ const photos = defineCollection({
     cover: z.string(),
     /** [Cloudinary id, original width, original height] */
     photos: z.array(z.tuple([z.string(), z.number(), z.number()])).min(1),
-    /** Position on /photos, lowest (latest) first */
-    order: z.number(),
   }),
 });
 
