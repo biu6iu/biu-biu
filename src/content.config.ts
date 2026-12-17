@@ -23,7 +23,7 @@ const photos = defineCollection({
     title: z.string(),
     /** Heading on the collection's own page */
     place: z.string(),
-    year: z.number().optional(),
+    year: z.number(),
     /** Cloudinary id of the cover photo */
     cover: z.string(),
     /** [Cloudinary id, original width, original height] */

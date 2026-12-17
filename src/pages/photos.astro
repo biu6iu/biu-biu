@@ -5,7 +5,7 @@ import LeaderRow from '../components/LeaderRow.astro';
 import { photoUrl } from '../lib/photos.ts';
 
 const collections = (await getCollection('photos')).sort(
-  (a, b) => (b.data.year ?? 0) - (a.data.year ?? 0) || a.data.title.localeCompare(b.data.title),
+  (a, b) => b.data.year - a.data.year || a.data.title.localeCompare(b.data.title),
 );
 ---
 
@@ -17,7 +17,7 @@ const collections = (await getCollection('photos')).sort(
     {collections.map(({ data }, i) => (
       <img
         src={photoUrl(data.cover)}
-        alt={data.year ? `${data.place}, ${data.year}` : data.place}
+        alt={`${data.place}, ${data.year}`}
         width="1400"
         height="933"
         decoding="async"
