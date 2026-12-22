@@ -28,7 +28,7 @@ const collections = (await getCollection('photos')).sort(
   </div>
 
   {collections.map(({ id, data }) => (
-    <LeaderRow href={`/biu-biu/photos/${id}`} year={data.year}>{data.title}</LeaderRow>
+    <LeaderRow href={`/photos/${id}`} year={data.year}>{data.title}</LeaderRow>
   ))}
 
   <p class="note">All photos are my own. Please ask before reusing them.</p>
