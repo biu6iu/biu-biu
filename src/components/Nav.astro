@@ -2,12 +2,12 @@
 const current = Astro.url.pathname.replace(/\/$/, '');
 
 const ITEMS = [
-  { label: 'about', href: '/biu-biu/' },
-  { label: 'projects', href: '/biu-biu/projects' },
-  { label: 'photos', href: '/biu-biu/photos' },
+  { label: 'about', href: '/' },
+  { label: 'projects', href: '/projects' },
+  { label: 'photos', href: '/photos' },
 ];
 
-const isActive = (href: string) => (href === '/biu-biu/' ? current === '/biu-biu' : current.startsWith(href));
+const isActive = (href: string) => (href === '/' ? current === '' : current.startsWith(href));
 ---
 
 <nav aria-label="Main">

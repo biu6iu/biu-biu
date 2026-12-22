@@ -15,14 +15,14 @@ const other = projects.filter((p) => !p.data.featured);
   <p class="prose intro">I've built all sorts of things throughout the years, but now it tends to be ML focused.</p>
 
   {featured.map(({ id, data }) => (
-    <LeaderRow href={`/biu-biu/projects/${id}`} year={data.year}>{data.title}</LeaderRow>
+    <LeaderRow href={`/projects/${id}`} year={data.year}>{data.title}</LeaderRow>
   ))}
 
   {other.length > 0 && (
     <>
       <p class="label">other</p>
       {other.map(({ id, data }) => (
-        <LeaderRow href={`/biu-biu/projects/${id}`} year={data.year}>{data.title}</LeaderRow>
+        <LeaderRow href={`/projects/${id}`} year={data.year}>{data.title}</LeaderRow>
       ))}
     </>
   )}
