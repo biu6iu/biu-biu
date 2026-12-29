@@ -21,10 +21,11 @@ const isActive = (href: string) => (href === '/' ? current === '' : current.star
     flex-shrink: 0;
     width: var(--menu-width);
     box-sizing: border-box;
-    margin-top: 349px;
+    /* vertically centered in the window: 45px is half of the three 30px links */
+    --center: calc(50dvh - 45px);
+    margin-top: calc(var(--center) - var(--gap));
     position: sticky;
-    /* min() on short windows, rise so it never covers the fixed footer */
-    top: min(calc(var(--gap) + 349px), calc(100dvh - 180px));
+    top: var(--center);
     padding-right: 44px;
     display: flex;
     flex-direction: column;
